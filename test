@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Compromise Protocol - [JOKE]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom "Terminal" Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background */
+        }
+        .terminal-glow {
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.4); /* Tailwind green-400 glow */
+        }
+        .text-flicker {
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        /* Add a subtle shake animation for drama */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Custom button styling */
+        .hacker-button {
+            transition: all 0.15s ease-in-out;
+        }
+        .hacker-button:hover {
+            box-shadow: 0 0 15px rgba(253, 230, 138, 0.6); /* Yellow glow on hover */
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="terminal-card" class="w-full max-w-2xl bg-gray-900 text-green-400 p-6 sm:p-8 rounded-lg terminal-glow border-2 border-green-500 shadow-2xl font-mono">
+        
+        <!-- Header / Title -->
+        <div class="text-xl sm:text-2xl font-bold mb-6 text-flicker">
+            <span id="title-status" class="text-red-500">[!!!]</span> INITIATING COVERT TRANSFER PROTOCOL <span class="text-red-500">[!!!]</span>
+        </div>
+
+        <!-- Status Log -->
+        <div id="status-log" class="h-24 overflow-y-auto mb-6 text-sm sm:text-base pr-2 border-b border-green-700 pb-3">
+            <p id="status-message" class="text-yellow-400">$ System message: Awaiting payload...</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-4">
+            <div class="flex justify-between items-center mb-1 text-sm sm:text-base">
+                <span>Upload/Execution Progress:</span>
+                <span id="progress-percent" class="font-bold">0%</span>
+            </div>
+            <div class="w-full bg-gray-700 rounded-full h-3">
+                <div id="progress-bar" class="bg-green-500 h-3 rounded-full transition-all duration-300 ease-linear" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- System Details -->
+        <div class="text-xs sm:text-sm text-gray-500 mt-8 pt-4 border-t border-green-800">
+            <p>Target ID: 127.0.0.1 (Local Host)</p>
+            <p id="file-detail">File: payload\_joke\_v1.0.js</p>
+            <p>Encryption: <span class="text-red-500">None - For Maximum Joke Speed</span></p>
+        </div>
+
+        <!-- Action Button (New element) -->
+        <div id="action-area" class="mt-6 flex justify-center">
+            <button id="download-button" class="hacker-button bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-extrabold py-3 px-8 rounded-lg shadow-lg hidden">
+                Execute joke.exe NOW!
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Final Message Overlay -->
+    <div id="final-message" class="hidden fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center p-4 z-50">
+        <div class="text-center p-8 bg-green-900 border-4 border-green-500 rounded-xl shadow-2xl terminal-glow">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-red-400 mb-4 font-mono animate-pulse">
+                HACK COMPLETE
+            </h1>
+            <p class="text-2xl sm:text-3xl text-green-300 font-mono mb-6">
+                Your system is now... mildly inconvenienced.
+            </p>
+            <p class="text-xl text-yellow-300 font-mono">
+                Payload delivered: A really bad pun.
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        // Global variables and DOM elements
+        let currentProgress = 0;
+        const uploadSpeed = 100; // Time in ms between updates (controls overall speed)
+        const progressIncrement = 1; // How much to increase per step
+        let isComplete = false;
+        let isDownloading = false;
+
+        const statusMessageEl = document.getElementById('status-message');
+        const statusLogEl = document.getElementById('status-log');
+        const progressBarEl = document.getElementById('progress-bar');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const finalMessageEl = document.getElementById('final-message');
+        const downloadButtonEl = document.getElementById('download-button');
+        const fileDetailEl = document.getElementById('file-detail');
+        const titleStatusEl = document.getElementById('title-status');
+        
+        // Hacking sequence messages
+        const milestones = {
+            0: "$ Initializing covert connection... (Status: Pinging target)",
+            25: "$ Bypassing local security protocols (Firewall v7.1)... (Status: Success)",
+            50: "$ Compiling executable: joke.exe... (Status: Optimizing for maximum cringe)",
+            75: "$ Injecting payload into system kernel... (Status: Warning: Kernel is laughing)",
+            100: "$ UPLOAD/EXECUTION COMPLETE. System compromised. Initiating joke delivery.",
+        };
+
+        // Function to append a message to the log
+        function appendToLog(message, isImportant = false) {
+            const p = document.createElement('p');
+            p.textContent = message;
+            p.className = isImportant ? 'text-lg text-red-400 font-bold' : 'text-green-400';
+            statusLogEl.appendChild(p);
+            // Scroll to bottom
+            statusLogEl.scrollTop = statusLogEl.scrollHeight;
+        }
+
+        // Simulates the second half: Execution
+        function simulateExecution() {
+            isDownloading = false;
+            titleStatusEl.classList.remove('text-red-500');
+            titleStatusEl.classList.add('text-yellow-400');
+            titleStatusEl.textContent = '[EXECUTING]';
+            
+            // Reset progress to 0 for execution phase visual
+            currentProgress = 0;
+            progressBarEl.style.width = '0%';
+            progressPercentEl.textContent = '0%';
+            
+            downloadButtonEl.classList.add('hidden');
+            fileDetailEl.textContent = 'File: joke.exe (Executing...)';
+            
+            // Re-start the animation loop for execution
+            setTimeout(simulateUpload, uploadSpeed);
+        }
+
+        // Main animation loop (used for both Upload and Execution phases)
+        function simulateUpload() {
+            if (isComplete) return;
+
+            // 1. Increase Progress
+            currentProgress += progressIncrement;
+            if (currentProgress >= 100) {
+                currentProgress = 100;
+                isComplete = true;
+            }
+
+            // 2. Update UI Elements
+            const progressDisplay = Math.min(currentProgress, 100);
+            progressBarEl.style.width = `${progressDisplay}%`;
+            progressPercentEl.textContent = `${progressDisplay}%`;
+
+            // 3. Check Milestones and Update Status
+            const milestoneKey = Object.keys(milestones).find(key => progressDisplay === parseInt(key, 10));
+            
+            if (milestoneKey && milestones[milestoneKey]) {
+                // Ensure we only update once per milestone
+                if (statusMessageEl.textContent !== milestones[milestoneKey]) {
+                    // Move previous status to the log, if it wasn't the initial message
+                    if (progressDisplay > 0) {
+                        appendToLog(statusMessageEl.textContent);
+                    }
+                    
+                    statusMessageEl.textContent = milestones[milestoneKey];
+                }
+            }
+            
+            // 4. Handle Phase Change (Upload complete, ready for execution)
+            if (currentProgress === 100 && !isDownloading && !isComplete) {
+                isDownloading = true;
+                titleStatusEl.textContent = '[READY]';
+                titleStatusEl.classList.remove('text-red-500');
+                titleStatusEl.classList.add('text-yellow-400');
+                
+                appendToLog("--- DOWNLOAD COMPLETE: joke.exe is ready for execution. ---", true);
+                
+                downloadButtonEl.classList.remove('hidden');
+                
+                // Stop the simulation loop and wait for the button click
+                return;
+            }
+
+
+            // 5. Handle Final Completion
+            if (isComplete) {
+                // Wait a moment before showing the final joke
+                setTimeout(() => {
+                    finalMessageEl.classList.remove('hidden');
+                    document.getElementById('terminal-card').classList.add('animate-shake'); 
+                }, 500);
+
+                // Add final log entry
+                appendToLog("--- JOKE PAYLOAD EXECUTED ---", true);
+                appendToLog("Target user received maximum cringe damage.", true);
+                
+            } else {
+                // Continue the simulation
+                setTimeout(simulateUpload, uploadSpeed);
+            }
+        }
+
+        // Event listener for the fake execution button
+        downloadButtonEl.addEventListener('click', () => {
+            if (isDownloading) {
+                appendToLog("$ > User initiated joke.exe execution. Commencing final protocol...", true);
+                simulateExecution();
+            }
+        });
+
+        // Initial setup and start
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial state for the download phase
+            isComplete = false;
+            isDownloading = false;
+            fileDetailEl.textContent = 'File: joke.exe (Transferring...)';
+
+            // Give a short delay before starting the "hack" (the upload phase)
+            setTimeout(() => {
+                appendToLog("$ > connection_established. commence_upload...", true);
+                simulateUpload();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
